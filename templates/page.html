@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ r.title ~ ' · ' if r else '' }}Wes's Recipes</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="manifest" href="/app.webmanifest">
+    <link rel="icon" href="/icon.svg">
+    <script defer src="/app.js"></script>
+</head>
+
+<body>
+    <header><a href="/">Wes's Recipes</a>
+        <a href="/cookbook.pdf">Print PDF</a>
+    </header>
+    {% macro ingredient(q,u,n,check=false) %}
+    <div class="row">
+        {% if check %}<input type="checkbox" aria-label="Prepared {{n}}">{% endif %}
+        <span>{% if 'BBQ drizzle' in n %}<a href="/korean/korean-bbq-drizzle/">{{n}}</a>{% else %}{{n}}{% endif
+            %}</span>
+        <b data-q="{{q}}" data-unit="{{u}}" data-fixed="{{ 'yes' if 'per serving' in n else '' }}">{{q}} {{u}}{% if
+            u=='g' %} ({{q|oz}} oz){% endif %}</b>
+    </div>
+    {% endmacro %}
+    <main>
+        {% if not r %}
+        <div class="index"><input id="search" type="search" placeholder="Search recipes or ingredients"
+                aria-label="Search recipes or ingredients">
+            <nav>{% for c in ['All']+categories %}<button
+                    aria-pressed="{{ 'true' if loop.first else 'false' }}">{{c}}</button>{% endfor %}</nav>
+            {% for c in categories %}
+            <section class="group">
+                <h2>{{c}}</h2>
+                {% for item in recipes if item.category == c %}
+                <a class="entry" href="{{item.url}}" data-category="{{c}}"
+                    data-text="{{c}} {{item.search}}">{{item.title}}</a>
+                {% endfor %}
+            </section>
+            {% endfor %}
+        </div>
+        <p id="empty" hidden>No recipes found. Try another ingredient or category.</p>
+        {% else %}
+        <a class="back" href="/">← &nbsp; Recipe index</a>
+        <div class="title">
+            <div><small>{{r.category}}</small>
+                <h1>{{r.title}}</h1>
+            </div>
+        </div>
+        <div class="controls">
+            <div><strong>Batch</strong>{% for x in [0.5,1,2,3] %}<button data-x="{{x}}">{{'½' if x==0.5 else
+                    x}}×</button>{% endfor %}</div>
+            {% if r.totals|selectattr("1","equalto","g")|list %}
+            <label class="weight">Weight <select id="weight">
+                    <option value="g">g</option>
+                    <option value="oz">oz</option>
+                </select></label>
+            {% endif %}
+            {% if r.scale_by|default(false) %}
+            <label>Scale by <select id="reference" aria-label="Scaling ingredient">
+                    {% if r.base %}<option data-unit="g" value="{{r.base}}">Total cheese (g)</option>{% endif %}
+                    {% for q,u,n in r.totals if q and '–' not in q and 'serving' not in n %}<option data-unit="{{u}}"
+                        value="{{q}}">{{n.split(',')[0]}} {{'('~u~')' if u else ''}}</option>{% endfor %}</select>
+                <input type="number" id="amount" aria-label="Amount" step="any" min="0.001"></label>
+            {% endif %}
+        </div>
+        <div class="columns">
+            <section>
+                <div class="top">
+                    <h2>Ingredients</h2><button id="reset">Uncheck all</button>
+                </div>
+                {% if r.base %}<label><input type="checkbox" id="percent"> Show % of total cheese</label>
+                <div id="basis" data-base="{{r.base}}"></div>{% endif %}
+                {% for q,u,n in r.totals %}{{ingredient(q,u,n,true)}}{% endfor %}
+            </section>
+            <section id="method">
+                <h2>Method</h2>
+                <div class="tools"><button id="cook">Cooking mode</button><button id="awake" hidden>Keep awake</button>
+                </div>
+                {% for step in r.steps %}<article><small>Step {{loop.index}}</small>
+                    {# {% for step in r.steps %}<article><small>Step {{loop.index}} of {{r.steps|length}}</small> #}
+                    {% for q,u,n in step.ingredients %}{{ingredient(q,u,n)}}{% endfor %}
+                    <p>{{step.text}}</p>
+                </article>{% endfor %}
+                <div id="pager" hidden><button>← Back</button><button>Next →</button></div>
+            </section>
+        </div>
+        {% endif %}
+    </main>
+</body>
+
+</html>

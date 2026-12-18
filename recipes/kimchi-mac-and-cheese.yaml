@@ -1,0 +1,42 @@
+title: Kimchi Mac and Cheese
+category: Korean
+order: 4
+basis:
+  - white cheddar
+  - smoked Gruyère
+steps:
+  - text: >-
+      Add salt to water and bring to a boil. Cook the macaroni until al dente. Reserve a cup of pasta water, then drain.
+    ingredients:
+      - ["4540", "g", "water"]
+      - ["22.7", "g", "salt"]
+      - ["454", "g", "dry pasta"]
+  - text: >-
+      Meanwhile, whisk the sodium citrate and MSG into the milk in a large saucepan over medium-low heat until the milk is steaming and the sodium citrate has dissolved.
+    ingredients:
+      - ["500", "g", "whole milk"]
+      - ["21", "g", "sodium citrate"]
+      - ["2.8", "g", "MSG"]
+  - text: >-
+      Reduce the heat to low. Mix in the cheese a handful at a time, letting each addition melt completely before adding the next. Keep the sauce below a simmer.
+    ingredients:
+      - ["340", "g", "white cheddar, finely grated"]
+      - ["227", "g", "smoked Gruyère, finely grated"]
+  - text: >-
+      In a small bowl, whisk the gochujang with the soy sauce and kimchi brine until smooth. Mix in the sriracha and chopped kimchi. Stir the mixture into the cheese sauce, then taste and adjust the seasoning.
+    ingredients:
+      - ["13.5", "g", "hot gochujang"]
+      - ["18.9", "g", "soy sauce"]
+      - ["9", "g", "sriracha"]
+      - ["94.5", "g", "kimchi, finely chopped"]
+      - ["47.3", "g", "kimchi brine"]
+  - text: >-
+      Fold the drained macaroni into the cheese sauce until evenly coated. If the sauce is too thick, stir in reserved pasta water one tablespoon at a time.
+  - text: >-
+      Optional broil: Preheat the broiler. Spread the hot macaroni in a shallow, broiler-safe metal pan. Broil for 1–3 minutes, watching closely, until the top bubbles and turns golden in spots.
+  - text: >-
+      Thinly slice the green onions. Divide the macaroni among bowls, drizzle with Korean BBQ sauce, and sprinkle with green onions and roasted sesame seeds.
+    ingredients:
+      - ["10–15", "g", "Korean BBQ drizzle per serving"]
+      - ["3–4", "", "green onions"]
+      - ["", "", "roasted sesame seeds"]

@@ -1,0 +1,19 @@
+title: Lemon Drop Martini
+category: Cocktails
+order: 7
+steps:
+  - text: >-
+      Add ingredients to cocktail shaker with ice.
+    ingredients:
+      - ["2", "fl oz", "vodka"]
+      - ["0.5", "fl oz", "triple sec"]
+      - ["1", "fl oz", "fresh lemon juice"]
+      - ["1", "fl oz", "simple syrup"]
+  - text: >-
+      (optional) Apply lemon juice to outside rim of glass, and cover with sugar.
+    ingredients:
+      - ["", "", "sugar"]
+  - text: >-
+      Shake cocktail shaker VERY WELL for at least 20 seconds.
+  - text: >-
+      Strain into glass.

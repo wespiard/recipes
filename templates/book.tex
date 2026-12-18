@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[nonumber,contents]{cuisine}
+\RecipeWidths{\textwidth}{1cm}{.2cm}{4cm}{1.5cm}{1cm}
+\begin{document}
+\tableofcontents
+{% for r in recipes %}
+{% if r.slug != "lemon-drop-martini" %}\newpage{% endif %}
+{% if loop.first %}\section{Food}{% endif %}
+{% if loop.changed(r.category) %}
+{% if r.category == 'Cocktails' %}\section{Cocktails}{% else %}\subsection{ {{- r.category -}} }{% endif %}
+{% endif %}
+{% if r.slug=="barbacoa" %}\renewcommand*\recipefont{\normalfont\small}{% else %}\renewcommand*\recipefont{\normalfont}{% endif %}
+\begin{recipe}{ {{- r.title|tex -}} }{}{}
+\freeform
+{\small\textbf{Ingredient totals} {% if r.base %}\quad Combined cheese = {{ r.base|int }} g ({{ r.base|string|oz }} oz) = 100\%{% endif %}\par\smallskip
+{% for group in r.totals|slice(2) %}%
+\begin{minipage}[t]{.47\linewidth}
+{% for q,u,n in group %}
+{{ n.split(',')[0]|tex }}\hfill {{ q|tex }} {{ u }}{% if u=='g' %} ({{ q|oz|tex }} oz){% if r.base and 'serving' not in n %} \quad {{ '%.2f'|format(q|float*100/r.base) }}\%{% endif %}{% endif %}\par
+{% endfor %}
+\end{minipage}\hfill%
+{% endfor %}
+\par\medskip}
+{% for step in r.steps %}
+{% if not step.ingredients %}\newstep{% endif %}
+{% for q,u,n in step.ingredients %}
+\ing[{{ q|tex }}]{ {{- u -}} }{ {{- n|tex -}} }
+{% endfor %}
+{{ step.text|tex }}
+{% endfor %}
+\end{recipe}
+{% endfor %}
+\end{document}

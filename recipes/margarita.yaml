@@ -1,0 +1,19 @@
+title: Margarita
+category: Cocktails
+order: 6
+steps:
+  - text: >-
+      Add ingredients to cocktail shaker with ice.
+    ingredients:
+      - ["1.5", "fl oz", "blanco tequila"]
+      - ["0.5", "fl oz", "Grand Marnier"]
+      - ["0.75", "fl oz", "fresh lime juice"]
+      - ["0.5", "fl oz", "simple syrup"]
+  - text: >-
+      (optional) Apply lime juice to outside rim of glass, and cover with salt.
+    ingredients:
+      - ["", "", "salt"]
+  - text: >-
+      Shake cocktail shaker VERY WELL for at least 20 seconds.
+  - text: >-
+      Strain into glass.
